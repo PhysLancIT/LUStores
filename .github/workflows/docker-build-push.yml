@@ -38,7 +38,7 @@ jobs:
 
       - name: Extract metadata for main app
         id: meta-app
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
@@ -63,7 +63,7 @@ jobs:
 
       - name: Extract metadata for replit-auth
         id: meta-auth
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.REPLIT_AUTH_IMAGE_NAME }}
           tags: |
