@@ -1,5 +1,5 @@
 # Multi-stage build for production
-FROM node:25-alpine AS deps
+FROM node:26-alpine AS deps
 
 # Install build dependencies only in deps stage
 RUN apk add --no-cache \
@@ -135,7 +135,7 @@ EXPOSE 5000
 CMD ["npm", "run", "test:e2e-comprehensive"]
 
 # Production stage - minimal runtime image
-FROM node:25-alpine AS production
+FROM node:26-alpine AS production
 
 # Install only runtime dependencies (no build tools)
 RUN apk add --no-cache \
